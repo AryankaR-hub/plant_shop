@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+</head>
+<body>
+  <h2>í»’ Your Cart</h2>
+
+  <% if (cart.length === 0) { %>
+    <p>Your cart is empty.</p>
+  <% } else { %>
+    <ul>
+      <% cart.forEach(item => { %>
+        <li><%= item.name %> - â‚¹<%= item.price %> Ã— <%= item.qty %></li>
+      <% }) %>
+    </ul>
+    <p>
+      <strong>Total: â‚¹
+        <%= cart.reduce((sum, item) => sum + item.price * item.qty, 0) %>
+      </strong>
+    </p>
+  <% } %>
+</body>
+</html>

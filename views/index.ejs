@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Green Haven - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+    <%- include('header') %>
+
+    <div class="container">
+        <h2>Featured Plants</h2>
+        <div class="plant-grid">
+            <% let plants = [
+                { name: 'Aloe Vera', price: '₹150', image: 'https://via.placeholder.com/200x150?text=Aloe+Vera' },
+                { name: 'Snake Plant', price: '₹200', image: 'https://via.placeholder.com/200x150?text=Snake+Plant' },
+                { name: 'Peace Lily', price: '₹180', image: 'https://via.placeholder.com/200x150?text=Peace+Lily' },
+                { name: 'Spider Plant', price: '₹120', image: 'https://via.placeholder.com/200x150?text=Spider+Plant' }
+            ]; %>
+
+            <% plants.forEach(plant => { %>
+                <div class="plant-card">
+                    <img src="<%= plant.image %>" alt="<%= plant.name %>">
+                    <h3><%= plant.name %></h3>
+                    <p>Price: <strong><%= plant.price %></strong></p>
+                    <form action="/add-to-cart" method="POST">
+                        <input type="hidden" name="plantId" value="<%= plant.id %>">
+                        <button type="submit">Add to Cart</button>
+                    </form>
+
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <%- include('footer') %>
+
+</body>
+</html>
