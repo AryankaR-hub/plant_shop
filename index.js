@@ -24,11 +24,20 @@ const plants = [
   { id: 1, name: "Aloe Vera", price: 200, image: "/images/aloe.jpg" },
   { id: 2, name: "Tulsi", price: 150, image: "/images/tulsi.jpg" },
   { id: 3, name: "Snake Plant", price: 300, image: "/images/snakeplant.jpg" },
+  { id: 1, name: "Aloe Vera", price: 200, image: "/images/moneyplant.jpg" },
+  { id: 2, name: "Tulsi", price: 150, image: "/images/rose.jpg" },
+  { id: 3, name: "Snake Plant", price: 300, image: "/images/lilly.jpg" },
 ];
 
 // home page
 app.get("/", (req, res) => {
   res.render("index.ejs", { plants });
+});
+
+//about
+app.get("/about",(req,res)=>{
+  const user = req.session.user || {};
+  res.render("about.ejs",{ user });
 });
 
 // add to cart
@@ -79,6 +88,12 @@ app.post("/place-order", (req, res) => {
 
   req.session.cart = []; // clear cart after ordering
   res.redirect("/orders");
+});
+
+app.post("/save-details",(req,res)=>{
+  const { phone,address,email }= req.body;
+  req.session.user = { phone,address,email};
+  res.redirect("/about");
 });
 
 // orders page

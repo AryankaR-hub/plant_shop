@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>��� My Orders</title>
+  <title> My Orders</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/orders.css">
 
@@ -60,15 +60,16 @@
   </style>
 </head>
 <body>
-  <h2>��� My Orders</h2>
+  <%- include('header') %>
+  <h2> My Orders</h2>
 
   <% if (orders && orders.length > 0) { %>
     <table>
       <tr>
-        <th>��� Plant</th>
-        <th>��� Price</th>
-        <th>��� Ordered On</th>
-        <th>��� Delivery Date</th>
+        <th> Plant</th>
+        <th>Price</th>
+        <th>Ordered On</th>
+        <th>Delivery Date</th>
       </tr>
       <% orders.forEach(order => { %>
         <tr>
@@ -80,10 +81,11 @@
       <% }) %>
     </table>
   <% } else { %>
-    <p>No orders yet ���</p>
+    <p>No orders yet </p>
   <% } %>
 
   <a href="/" style="display:inline-block; margin:20px; text-decoration:none; background:#43a047; color:white; padding:10px 20px; border-radius:25px;">⬅ Back to Home</a>
 
+  <%- include('footer') %>
 </body>
 </html>
